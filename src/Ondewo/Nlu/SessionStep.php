@@ -84,6 +84,13 @@ class SessionStep extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.ondewo.nlu.LlmTelemetryReport llm_telemetry_report = 11;</code>
      */
     protected $llm_telemetry_report = null;
+    /**
+     * Read-only. How the step's turn was interrupted; set only when it was. The server fills it from the step it
+     * stored and ignores a value a client sends.
+     *
+     * Generated from protobuf field <code>.ondewo.nlu.SessionStepInterruption interruption = 12;</code>
+     */
+    protected $interruption = null;
 
     /**
      * Constructor.
@@ -115,6 +122,9 @@ class SessionStep extends \Google\Protobuf\Internal\Message
      *     @type \Ondewo\Nlu\LlmTelemetryReport $llm_telemetry_report
      *           Aggregated LLM telemetry for this step (one entry per LLM invocation,
      *           plus turn-level totals).
+     *     @type \Ondewo\Nlu\SessionStepInterruption $interruption
+     *           Read-only. How the step's turn was interrupted; set only when it was. The server fills it from the step it
+     *           stored and ignores a value a client sends.
      * }
      */
     public function __construct($data = NULL) {
@@ -462,6 +472,43 @@ class SessionStep extends \Google\Protobuf\Internal\Message
     public function setLlmTelemetryReport(\Ondewo\Nlu\LlmTelemetryReport|null $var)
     {
         $this->llm_telemetry_report = $var;
+
+        return $this;
+    }
+
+    /**
+     * Read-only. How the step's turn was interrupted; set only when it was. The server fills it from the step it
+     * stored and ignores a value a client sends.
+     *
+     * Generated from protobuf field <code>.ondewo.nlu.SessionStepInterruption interruption = 12;</code>
+     * @return \Ondewo\Nlu\SessionStepInterruption|null
+     */
+    public function getInterruption()
+    {
+        return $this->interruption;
+    }
+
+    public function hasInterruption()
+    {
+        return isset($this->interruption);
+    }
+
+    public function clearInterruption()
+    {
+        unset($this->interruption);
+    }
+
+    /**
+     * Read-only. How the step's turn was interrupted; set only when it was. The server fills it from the step it
+     * stored and ignores a value a client sends.
+     *
+     * Generated from protobuf field <code>.ondewo.nlu.SessionStepInterruption interruption = 12;</code>
+     * @param \Ondewo\Nlu\SessionStepInterruption $var
+     * @return $this
+     */
+    public function setInterruption(\Ondewo\Nlu\SessionStepInterruption|null $var)
+    {
+        $this->interruption = $var;
 
         return $this;
     }

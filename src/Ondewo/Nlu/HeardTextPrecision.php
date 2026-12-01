@@ -45,6 +45,20 @@ class HeardTextPrecision
      * Generated from protobuf enum <code>HEARD_TEXT_PRECISION_PROPORTIONAL = 4;</code>
      */
     const HEARD_TEXT_PRECISION_PROPORTIONAL = 4;
+    /**
+     * The played share of the audio was measured by the audio player and mapped onto the text through the speech
+     * synthesizer's per-segment text spans; proportionally only inside the segment that was cut.
+     *
+     * Generated from protobuf enum <code>HEARD_TEXT_PRECISION_SENTENCE_ALIGNED = 5;</code>
+     */
+    const HEARD_TEXT_PRECISION_SENTENCE_ALIGNED = 5;
+    /**
+     * The played share of the audio was measured by the audio player and mapped onto the text through the speech
+     * synthesizer's word timings.
+     *
+     * Generated from protobuf enum <code>HEARD_TEXT_PRECISION_WORD_TIMED = 6;</code>
+     */
+    const HEARD_TEXT_PRECISION_WORD_TIMED = 6;
 
     private static $valueToName = [
         self::HEARD_TEXT_PRECISION_UNSPECIFIED => 'HEARD_TEXT_PRECISION_UNSPECIFIED',
@@ -52,6 +66,8 @@ class HeardTextPrecision
         self::HEARD_TEXT_PRECISION_FULL => 'HEARD_TEXT_PRECISION_FULL',
         self::HEARD_TEXT_PRECISION_ESTIMATED_SERVER => 'HEARD_TEXT_PRECISION_ESTIMATED_SERVER',
         self::HEARD_TEXT_PRECISION_PROPORTIONAL => 'HEARD_TEXT_PRECISION_PROPORTIONAL',
+        self::HEARD_TEXT_PRECISION_SENTENCE_ALIGNED => 'HEARD_TEXT_PRECISION_SENTENCE_ALIGNED',
+        self::HEARD_TEXT_PRECISION_WORD_TIMED => 'HEARD_TEXT_PRECISION_WORD_TIMED',
     ];
 
     public static function name($value)

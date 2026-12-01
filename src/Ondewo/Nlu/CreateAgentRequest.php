@@ -28,6 +28,12 @@ class CreateAgentRequest extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>.ondewo.nlu.AgentView agent_view = 2;</code>
      */
     protected $agent_view = 0;
+    /**
+     * Optional. If <code>true</code>, the system entity types (<code>sys.*</code>) are created without their predefined entities, which makes the creation considerably faster
+     *
+     * Generated from protobuf field <code>bool skip_system_entities = 3;</code>
+     */
+    protected $skip_system_entities = false;
 
     /**
      * Constructor.
@@ -39,6 +45,8 @@ class CreateAgentRequest extends \Google\Protobuf\Internal\Message
      *           The agent
      *     @type int $agent_view
      *           Optional. Specify the view of the returned agent (sparse view by default)
+     *     @type bool $skip_system_entities
+     *           Optional. If <code>true</code>, the system entity types (<code>sys.*</code>) are created without their predefined entities, which makes the creation considerably faster
      * }
      */
     public function __construct($data = NULL) {
@@ -103,6 +111,31 @@ class CreateAgentRequest extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkEnum($var, \Ondewo\Nlu\AgentView::class);
         $this->agent_view = $var;
+
+        return $this;
+    }
+
+    /**
+     * Optional. If <code>true</code>, the system entity types (<code>sys.*</code>) are created without their predefined entities, which makes the creation considerably faster
+     *
+     * Generated from protobuf field <code>bool skip_system_entities = 3;</code>
+     * @return bool
+     */
+    public function getSkipSystemEntities()
+    {
+        return $this->skip_system_entities;
+    }
+
+    /**
+     * Optional. If <code>true</code>, the system entity types (<code>sys.*</code>) are created without their predefined entities, which makes the creation considerably faster
+     *
+     * Generated from protobuf field <code>bool skip_system_entities = 3;</code>
+     * @param bool $var
+     * @return $this
+     */
+    public function setSkipSystemEntities(bool $var)
+    {
+        $this->skip_system_entities = $var;
 
         return $this;
     }
