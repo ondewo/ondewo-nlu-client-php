@@ -885,4 +885,38 @@ class SessionsClient extends \Grpc\BaseStub {
         $metadata, $options);
     }
 
+    /**
+     * LLM agent team runs
+     *
+     * Lists the runs of LLM agent teams (AI Teams) of an agent, newest first, narrowed by an
+     * LlmAgentTeamRunFilter. One run is one turn of a session that an LLM agent team answered.
+     * @param \Ondewo\Nlu\ListLlmAgentTeamRunsRequest $argument input argument
+     * @param array $metadata metadata
+     * @param array $options call options
+     * @return \Grpc\UnaryCall<\Ondewo\Nlu\ListLlmAgentTeamRunsResponse>
+     */
+    public function ListLlmAgentTeamRuns(\Ondewo\Nlu\ListLlmAgentTeamRunsRequest $argument,
+      $metadata = [], $options = []) {
+        return $this->_simpleRequest('/ondewo.nlu.Sessions/ListLlmAgentTeamRuns',
+        $argument,
+        ['\Ondewo\Nlu\ListLlmAgentTeamRunsResponse', 'decode'],
+        $metadata, $options);
+    }
+
+    /**
+     * Returns the LLM agent team configuration a run was executed with, by the run's
+     * llm_agent_team_run_config_hash.
+     * @param \Ondewo\Nlu\GetLlmAgentTeamConfigSnapshotRequest $argument input argument
+     * @param array $metadata metadata
+     * @param array $options call options
+     * @return \Grpc\UnaryCall<\Ondewo\Nlu\LlmAgentTeamConfigSnapshot>
+     */
+    public function GetLlmAgentTeamConfigSnapshot(\Ondewo\Nlu\GetLlmAgentTeamConfigSnapshotRequest $argument,
+      $metadata = [], $options = []) {
+        return $this->_simpleRequest('/ondewo.nlu.Sessions/GetLlmAgentTeamConfigSnapshot',
+        $argument,
+        ['\Ondewo\Nlu\LlmAgentTeamConfigSnapshot', 'decode'],
+        $metadata, $options);
+    }
+
 }

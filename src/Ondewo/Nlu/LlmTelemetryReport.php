@@ -145,6 +145,14 @@ class LlmTelemetryReport extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>repeated .ondewo.nlu.LlmBaseUrlUsage base_urls_used = 21;</code>
      */
     private $base_urls_used;
+    /**
+     * The AI Team node events of the turn, as the streaming DetectIntent reported them live (<code>LlmAgentNodeEvent</code>):
+     * a started and a completed or failed event per node run, nested nodes included. Kept with the turn's report so a
+     * client can replay the turn on the AI Team graph after the stream has ended. Empty for a turn no AI Team answered.
+     *
+     * Generated from protobuf field <code>repeated .ondewo.nlu.LlmAgentNodeEvent llm_agent_node_events = 22;</code>
+     */
+    private $llm_agent_node_events;
 
     /**
      * Constructor.
@@ -197,6 +205,10 @@ class LlmTelemetryReport extends \Google\Protobuf\Internal\Message
      *           Per-base-URL usage rollup. Populated for *_LLM_TOTAL_STATISTICS. Unlike
      *           <code>LlmModelUsage.base_url</code>, which carries one base URL per model, this lists every
      *           distinct base URL in scope.
+     *     @type \Ondewo\Nlu\LlmAgentNodeEvent[] $llm_agent_node_events
+     *           The AI Team node events of the turn, as the streaming DetectIntent reported them live (<code>LlmAgentNodeEvent</code>):
+     *           a started and a completed or failed event per node run, nested nodes included. Kept with the turn's report so a
+     *           client can replay the turn on the AI Team graph after the stream has ended. Empty for a turn no AI Team answered.
      * }
      */
     public function __construct($data = NULL) {
@@ -794,6 +806,36 @@ class LlmTelemetryReport extends \Google\Protobuf\Internal\Message
     {
         $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Ondewo\Nlu\LlmBaseUrlUsage::class);
         $this->base_urls_used = $arr;
+
+        return $this;
+    }
+
+    /**
+     * The AI Team node events of the turn, as the streaming DetectIntent reported them live (<code>LlmAgentNodeEvent</code>):
+     * a started and a completed or failed event per node run, nested nodes included. Kept with the turn's report so a
+     * client can replay the turn on the AI Team graph after the stream has ended. Empty for a turn no AI Team answered.
+     *
+     * Generated from protobuf field <code>repeated .ondewo.nlu.LlmAgentNodeEvent llm_agent_node_events = 22;</code>
+     * @return RepeatedField<\Ondewo\Nlu\LlmAgentNodeEvent>
+     */
+    public function getLlmAgentNodeEvents()
+    {
+        return $this->llm_agent_node_events;
+    }
+
+    /**
+     * The AI Team node events of the turn, as the streaming DetectIntent reported them live (<code>LlmAgentNodeEvent</code>):
+     * a started and a completed or failed event per node run, nested nodes included. Kept with the turn's report so a
+     * client can replay the turn on the AI Team graph after the stream has ended. Empty for a turn no AI Team answered.
+     *
+     * Generated from protobuf field <code>repeated .ondewo.nlu.LlmAgentNodeEvent llm_agent_node_events = 22;</code>
+     * @param \Ondewo\Nlu\LlmAgentNodeEvent[] $var
+     * @return $this
+     */
+    public function setLlmAgentNodeEvents(array|RepeatedField $var)
+    {
+        $arr = GPBUtil::checkRepeatedField($var, \Google\Protobuf\Internal\GPBType::MESSAGE, \Ondewo\Nlu\LlmAgentNodeEvent::class);
+        $this->llm_agent_node_events = $arr;
 
         return $this;
     }
